@@ -38,7 +38,8 @@ emconfigure ./configure \
   --disable-simd
 
 echo "==> Compiling with emcc..."
-emcc -O2 -g0 \
+# Emscripten 7 requires an explicit opt-in for caller-supplied wasmBinary.
+emcc -O3 -flto -g0 \
   -DHAVE_CONFIG_H -I. -Iinclude \
   src/gifsicle.c src/clp.c src/fmalloc.c src/giffunc.c src/gifread.c \
   src/gifwrite.c src/gifunopt.c src/merge.c src/optimize.c src/quantize.c \
@@ -47,6 +48,7 @@ emcc -O2 -g0 \
   -s MODULARIZE=1 \
   -s EXPORT_NAME="createGifsicle" \
   -s ALLOW_MEMORY_GROWTH=1 \
+  -s 'INCOMING_MODULE_JS_API=["wasmBinary","locateFile","instantiateWasm","print","printErr","onAbort","onExit","onRuntimeInitialized","preRun","postRun","noInitialRun","noExitRuntime","arguments","thisProgram","stdin","stdout","stderr"]' \
   -s 'EXPORTED_FUNCTIONS=["_run_gifsicle","_malloc","_free"]' \
   -s 'EXPORTED_RUNTIME_METHODS=["FS","ccall","cwrap","stringToNewUTF8","UTF8ToString","setValue"]' \
   -s INVOKE_RUN=0 \

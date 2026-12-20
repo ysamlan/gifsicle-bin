@@ -61,7 +61,7 @@ const mod = await createGifsicle({ wasmBinary });
 ```
 ### Building WASM locally
 
-Requires [Emscripten](https://emscripten.org/docs/getting_started/downloads.html), autoconf, and automake.
+Requires [Emscripten](https://emscripten.org/docs/getting_started/downloads.html) (CI uses 7.0.5), autoconf, and automake. Run these commands in `wasm/` after initializing the git submodule.
 
 ```bash
 bash build.sh
@@ -69,6 +69,7 @@ bash build.sh
 
 # Smoke test (requires Node.js)
 node test_wasm.mjs
+node test_wasm.cjs
 ```
 ## How is this different from [gifsicle-wasm-browser](https://github.com/renzhezhilu/gifsicle-wasm-browser)?
 

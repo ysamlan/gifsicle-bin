@@ -17,7 +17,6 @@
 #cmakedefine HAVE_STRERROR 1
 #cmakedefine HAVE_STRING_H 1
 #cmakedefine HAVE_STRINGS_H 1
-#cmakedefine HAVE_STRTOUL 1
 #cmakedefine HAVE_SYS_SELECT_H 1
 #cmakedefine HAVE_SYS_STAT_H 1
 #cmakedefine HAVE_SYS_TIME_H 1
@@ -29,7 +28,7 @@
 #cmakedefine HAVE_U_INT_TYPES 1
 #cmakedefine HAVE_VECTOR_SIZE_VECTOR_TYPES 1
 #cmakedefine HAVE___BUILTIN_SHUFFLEVECTOR 1
-#cmakedefine HAVE___SYNC_ADD_AND_FETCH 1
+#cmakedefine HAVE___SYNC_FETCH_AND_ADD 1
 
 #define PACKAGE "gifsicle"
 #define PACKAGE_BUGREPORT ""

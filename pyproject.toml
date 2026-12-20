@@ -4,7 +4,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "gifsicle-bin"
-version = "1.96.4"
+version = "1.100.0"
 description = "Pre-compiled gifsicle binary for GIF optimization"
 license = {text = "GPL-2.0-only"}
 readme = "README.md"
@@ -32,6 +32,8 @@ exclude-newer = "1 week"
 [tool.scikit-build]
 wheel.py-api = "py3"
 cmake.build-type = "Release"
+# Upstream's .gitignore excludes include/ even though these headers are tracked.
+sdist.include = ["vendor/gifsicle/include/**/*.h"]
 sdist.exclude = ["**/.github"]
 
 [tool.cibuildwheel]
