@@ -15,7 +15,7 @@ def test_version():
         text=True,
     )
     assert result.returncode == 0
-    assert "1.96" in result.stdout
+    assert "1.100" in result.stdout
 
 
 def test_module_invocation():
@@ -26,7 +26,7 @@ def test_module_invocation():
         text=True,
     )
     assert result.returncode == 0
-    assert "1.96" in result.stdout
+    assert "1.100" in result.stdout
 
 
 def test_binary_in_path():

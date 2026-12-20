@@ -36,6 +36,8 @@ async function main() {
   const wasmBinary = readFileSync(wasmPath);
   const mod = await createGifsicle({
     wasmBinary,
+    // A worker can supply bytes without hosting the binary beside its script.
+    locateFile: () => join(wasmDir, "missing.wasm"),
     print: () => {},
     printErr: () => {},
   });

@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.15)
 project(gifsicle-bin C)
 
-set(GIFSICLE_VERSION "1.96")
+set(GIFSICLE_VERSION "1.100")
 set(GIFSICLE_SRC "${CMAKE_CURRENT_SOURCE_DIR}/vendor/gifsicle/src")
 set(GIFSICLE_INC "${CMAKE_CURRENT_SOURCE_DIR}/vendor/gifsicle/include")
 
@@ -31,7 +31,6 @@ check_include_file(sys/types.h HAVE_SYS_TYPES_H)
 check_include_file(time.h HAVE_TIME_H)
 
 check_function_exists(strerror HAVE_STRERROR)
-check_function_exists(strtoul HAVE_STRTOUL)
 check_function_exists(mkstemp HAVE_MKSTEMP)
 
 # pow and cbrtf may be in libm
@@ -77,9 +76,9 @@ endif()
 find_package(Threads QUIET)
 if(Threads_FOUND)
   check_c_source_compiles("
-    int main() { int x = 0; __sync_add_and_fetch(&x, 1); return x; }
-  " HAVE___SYNC_ADD_AND_FETCH)
-  if(HAVE___SYNC_ADD_AND_FETCH)
+    int main() { int x = 0; __sync_fetch_and_add(&x, 1); return x; }
+  " HAVE___SYNC_FETCH_AND_ADD)
+  if(HAVE___SYNC_FETCH_AND_ADD)
     set(ENABLE_THREADS 1)
   endif()
 endif()

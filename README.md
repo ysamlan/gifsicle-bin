@@ -65,7 +65,9 @@ gifsicle's original source is used via a clean git submodule without patching or
 cd vendor/gifsicle && git fetch --tags && git checkout vX.Y && cd ../..
 ```
 
-Update the version in `wasm/package.json`, `pyproject.toml` and `config.h.cmake.in` (grep for the old version). If `configure.ac` changed between versions, check for new `HAVE_*` defines and add matching entries to `CMakeLists.txt` + `config.h.cmake.in`.
+Set the upstream version in `CMakeLists.txt` and `tests/test_gifsicle.py`. Use the same package version (e.g. `1.100.0` for gifsicle `1.100`) in `wasm/package.json`, `pyproject.toml` and `src/gifsicle_bin/__init__.py`. Run `uv lock` to refresh the lockfile.
+
+Compare `configure.ac` between versions and mirror any feature checks in `CMakeLists.txt` and `config.h.cmake.in`. Run `uv build` to verify that the source distribution includes the headers needed to build the wheel.
 
 To publish, create a new tag and release for `vX.Y`. CI will build native wheels for all platforms (published to PyPI via OIDC), and WASM artifacts (attached to the GitHub Release and published to npm via OIDC).
 

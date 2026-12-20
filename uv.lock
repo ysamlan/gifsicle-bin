@@ -1,12 +1,12 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.9"
 
 [options]
-exclude-newer = "2026-03-18T17:39:18.184871789Z"
+exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P1W"
 
 [[package]]
 name = "gifsicle-bin"
-version = "1.96.4"
+version = "1.100.0"
 source = { editable = "." }
