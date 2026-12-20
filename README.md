@@ -69,7 +69,19 @@ Set the upstream version in `CMakeLists.txt` and `tests/test_gifsicle.py`. Use t
 
 Compare `configure.ac` between versions and mirror any feature checks in `CMakeLists.txt` and `config.h.cmake.in`. Run `uv build` to verify that the source distribution includes the headers needed to build the wheel.
 
-To publish, create a new tag and release for `vX.Y`. CI will build native wheels for all platforms (published to PyPI via OIDC), and WASM artifacts (attached to the GitHub Release and published to npm via OIDC).
+### Publishing
+
+Push a tag matching the package version, such as `v1.100.0` for upstream
+`1.100`. CI checks the tag and package versions against the installed wheel
+and verifies the native binary against the upstream source. PyPI, npm and
+the GitHub release all wait for the wheel matrix, source distribution checks
+and WASM tests. Only tag pushes publish packages.
+
+If one registry succeeds and another fails, check both registries for that
+version first. If the failed job uploaded nothing, rerun only that job from
+the original tag run. If a partial upload occurred, compare the published
+files with the original artifacts before retrying. Use a new package revision
+for any changed artifacts and leave the original tag in place.
 
 ## License
 
