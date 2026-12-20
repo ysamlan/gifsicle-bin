@@ -63,6 +63,13 @@ jobs:
       - name: Build sdist and verify it builds a wheel
         run: pipx run build
 
+      - name: Check release versions against the installed wheel
+        run: |
+          python3 -m venv "$RUNNER_TEMP/release-check"
+          source "$RUNNER_TEMP/release-check/bin/activate"
+          python -m pip install --no-index dist/*.whl
+          python -m unittest tests.test_release
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sdist
@@ -144,7 +151,7 @@ jobs:
 
   publish_npm:
     name: Publish to npm
-    needs: [build_wasm]
+    needs: [build_wheels, build_sdist, build_wasm]
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     environment:
